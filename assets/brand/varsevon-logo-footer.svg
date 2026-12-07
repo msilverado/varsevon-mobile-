@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 242" role="img" aria-label="VARSEVON Elektrikli Araç Teknolojileri logosu"> 
+   
+   <g transform="translate(12 2) scale(0.99)">
+    <path d="M37 165 A83 83 0 0 1 174 39" fill="none" stroke="#F3F7FA" stroke-width="5" stroke-linecap="round"/>
+    <path d="M177 33 A83 83 0 0 1 201 63" fill="none" stroke="#87C840" stroke-width="6" stroke-linecap="round"/>
+    <path d="M28 62 L57 62 L112 164 Q115 171 119 164 L171 62 L198 62 L135 176 Q117 210 96 176 Z" fill="#F3F7FA"/>
+    <path d="M171 62 L198 62 L135 176 Q124 196 113 194 L112 164 Q115 171 119 164 Z" fill="#87C840"/>
+    <g fill="none" stroke="#B6945A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+     <path d="M111 98 V51 L99 39 M111 51 L123 39 M111 69 L93 58 M111 69 L129 58"/>
+     <path d="M99 39 V27 M123 39 V27 M93 58 V49 M129 58 V49"/>
+    </g>
+    <path d="M36 207 H175" stroke="#87C840" stroke-width="5" stroke-linecap="round"/>
+    <path d="M176 207 h14" stroke="#F3F7FA" stroke-width="5" stroke-linecap="round"/>
+  </g>
+   <g font-family="Inter Display, Inter, Arial, sans-serif" font-size="113" font-weight="800" letter-spacing=".2">
+     <text x="264" y="142" fill="#F3F7FA">VARS</text>
+     <text x="571" y="142" fill="#87C840">EV</text>
+     <text x="744" y="142" fill="#F3F7FA">ON</text>
+   </g>
+   <path d="M264 167 H353" stroke="#87C840" stroke-width="5" stroke-linecap="round"/>
+   <text x="375" y="177" fill="#617383" font-family="Inter Display, Inter, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="4.2">ELEKTRİKLİ ARAÇ TEKNOLOJİLERİ</text>
+  </svg>
