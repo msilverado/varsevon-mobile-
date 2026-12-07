@@ -12,7 +12,9 @@
       "bundleIdentifier": "com.varsevon.app",
       "buildNumber": "1",
       "supportsTablet": true,
-      "config": { "usesNonExemptEncryption": false },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleDevelopmentRegion": "tr"
       }
@@ -42,7 +44,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#091D2A"
         }
-      ]
+      ],
+      "expo-localization"
     ]
   }
 }

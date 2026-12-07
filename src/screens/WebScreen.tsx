@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { Body, Button } from '../components/ui';
-import { SITE } from '../lib/articles';
+import { useLang } from '../i18n';
+import { SITE, sitePath } from '../lib/articles';
 import { useTheme } from '../theme';
 
 // Sitenin üst menüsü ve çerez penceresi uygulama içinde gizlenir; içerik sitedekiyle aynı kalır.
@@ -16,18 +17,20 @@ const injected = `
 
 export function SiteWebView({ path }: { path: string }) {
   const { p } = useTheme();
+  const { t, lang } = useLang();
   const [failed, setFailed] = useState(false);
-  const url = SITE + path;
+  const url = sitePath(lang, path);
   if (failed)
     return (
       <View style={{ flex: 1, padding: 16, gap: 12, backgroundColor: p.bg }}>
-        <Body>Sayfa yüklenemedi. İnternet bağlantınızı kontrol edin.</Body>
-        <Button title="Tekrar dene" onPress={() => setFailed(false)} />
-        <Button title="Tarayıcıda aç" variant="secondary" onPress={() => WebBrowser.openBrowserAsync(url)} />
+        <Body>{t('Sayfa yüklenemedi. İnternet bağlantınızı kontrol edin.', 'The page could not be loaded. Check your internet connection.')}</Body>
+        <Button title={t('Tekrar dene', 'Try again')} onPress={() => setFailed(false)} />
+        <Button title={t('Tarayıcıda aç', 'Open in browser')} variant="secondary" onPress={() => WebBrowser.openBrowserAsync(url)} />
       </View>
     );
   return (
     <WebView
+      key={url}
       source={{ uri: url }}
       style={{ backgroundColor: p.bg }}
       injectedJavaScriptBeforeContentLoaded={injected}

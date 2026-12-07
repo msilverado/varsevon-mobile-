@@ -14,6 +14,13 @@
 
 Tüm veriler cihazda tutulur (AsyncStorage); uygulama analiz/reklam takibi yapmaz.
 
+## Dil desteği (Türkçe / English)
+
+- İlk açılışta cihaz dili Türkçe ise Türkçe, değilse İngilizce seçilir. **Daha fazla → Dil / Language** bölümünden değiştirilir ve seçim hatırlanır.
+- Metinler kullanıldıkları yerde `t('Türkçe', 'English')` biçiminde durur (`src/i18n.tsx`). Sitedeki `t(tr, en)` kalıbıyla aynıdır.
+- İngilizce yazılar sitenin `/en/dokumanlar/` sayfasından gelir. Bunların çoğu Türkçe yazının **özetidir**; özetteki "Türkçe tam metni oku" bağlantısı Türkçe yazıyı uygulama içinde açar.
+- Oyun soruları zaten iki dillidir; talep anketi İngilizcede `/en/on-kayit/` sayfasını açar.
+
 ## Çalıştırma
 
 ```bash
@@ -46,6 +53,7 @@ Paket kimlikleri: `com.varsevon.app` (Android ve iOS) — `app.json` içinden de
 ```
 App.tsx                 Sekme + yığın navigasyonu
 src/theme.tsx           Varsevon renkleri, 3 tema, kalıcı tema seçimi
+src/i18n.tsx            Dil seçimi (TR/EN), t() yardımcısı
 src/lib/articles.ts     Yazı listesi/detay okuyucu (siteden HTML ayrıştırma)
 src/lib/costs.ts        İlk aracım hesapları
 src/lib/gameCore.ts     Oyun karıştırma/çekme
@@ -56,7 +64,6 @@ src/screens/*           Ekranlar
 
 ## Sonraki geliştirmeler (MVP sonrası)
 
-- İngilizce dil desteği (soru havuzu zaten TR/EN; site `/en/` içeriği)
 - Sitede JSON uç noktası (`/api/articles`) → HTML ayrıştırma yerine kararlı API
 - Yeni yazı bildirimleri (Pzt/Çar/Cum/Pzr yayın takvimi) — `expo-notifications`
 - Talep anketinin yerel (native) form olarak yazılması

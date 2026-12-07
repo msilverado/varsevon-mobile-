@@ -28,5 +28,5 @@ export function rangeKm(r: RangeInput): { city: number; highway: number } | null
   return { city: Math.round((energy / r.city) * 100), highway: Math.round((energy / r.highway) * 100) };
 }
 
-export const money = (n: number) =>
-  new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(n);
+export const money = (n: number, locale = 'tr-TR') =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(n);

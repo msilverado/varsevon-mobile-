@@ -47,7 +47,9 @@ export const palettes: Record<ThemeName, Palette> = {
   },
 };
 
-export const themeLabels: Record<ThemeName, string> = { light: 'Açık', dark: 'Koyu', midnight: 'Gece Mavisi' };
+export const themeLabels: Record<ThemeName, [string, string]> = {
+  light: ['Açık', 'Light'], dark: ['Koyu', 'Dark'], midnight: ['Gece Mavisi', 'Midnight Blue'],
+};
 
 type Ctx = { p: Palette; theme: ThemeName; setTheme: (t: ThemeName) => void };
 const ThemeCtx = createContext<Ctx>({ p: palettes.light, theme: 'light', setTheme: () => {} });

@@ -3,25 +3,26 @@ export const faults = ['healthy', 'open', 'feed', 'ground'] as const;
 export type Fault = (typeof faults)[number];
 export type Probe = 'current' | 'lamp' | 'feed' | 'ground';
 
-export const faultNames: Record<Fault, string> = {
-  healthy: 'Sağlam devre',
-  open: 'Besleme hattı açık',
-  feed: 'Beslemede ek direnç',
-  ground: 'Dönüşte ek direnç',
+// Metinler [Türkçe, English] çiftleridir (sitedeki assets/lab.js ile aynı).
+export const faultNames: Record<Fault, [string, string]> = {
+  healthy: ['Sağlam devre', 'Healthy circuit'],
+  open: ['Besleme hattı açık', 'Open feed'],
+  feed: ['Beslemede ek direnç', 'Added feed resistance'],
+  ground: ['Dönüşte ek direnç', 'Added return resistance'],
 };
 
-export const probes: Record<Probe, [string, string]> = {
-  current: ['Devre akımı', 'A'],
-  lamp: ['Yük üzerindeki gerilim B–C', 'V'],
-  feed: ['Besleme gerilim düşümü A–B', 'V'],
-  ground: ['Dönüş gerilim düşümü C–0', 'V'],
+export const probes: Record<Probe, [[string, string], string]> = {
+  current: [['Devre akımı', 'Circuit current'], 'A'],
+  lamp: [['Yük üzerindeki gerilim B–C', 'Load voltage B–C'], 'V'],
+  feed: [['Besleme gerilim düşümü A–B', 'Feed voltage drop A–B'], 'V'],
+  ground: [['Dönüş gerilim düşümü C–0', 'Return voltage drop C–0'], 'V'],
 };
 
-export const reasons: Record<Fault, string> = {
-  open: 'Akım sıfır; besleme düşümü kaynak gerilimine eşit.',
-  feed: 'Akım var; besleme hattında gerilim düşümü var.',
-  ground: 'Akım var; dönüş hattında gerilim düşümü var.',
-  healthy: 'Akım var; yük tüm kaynak gerilimini alıyor.',
+export const reasons: Record<Fault, [string, string]> = {
+  open: ['Akım sıfır; besleme düşümü kaynak gerilimine eşit.', 'Zero current; feed drop equals source voltage.'],
+  feed: ['Akım var; besleme hattında gerilim düşümü var.', 'Current flows; the feed has a voltage drop.'],
+  ground: ['Akım var; dönüş hattında gerilim düşümü var.', 'Current flows; the return has a voltage drop.'],
+  healthy: ['Akım var; yük tüm kaynak gerilimini alıyor.', 'Current flows; the load receives all source voltage.'],
 };
 
 export function solve(fault: Fault = 'healthy', supply = 12, load = 6) {

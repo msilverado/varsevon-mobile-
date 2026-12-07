@@ -4,12 +4,16 @@ import { Pressable, Switch, Text, View } from 'react-native';
 import { Body, Button, Card, Eyebrow, H1, H2, Screen } from '../components/ui';
 import { bank } from '../data/questions';
 import { draw, Question } from '../lib/gameCore';
+import { useLang } from '../i18n';
 import { useTheme } from '../theme';
 
-const modes = [
-  { id: 'journey', name: 'Elektrikli Yolculuk', desc: 'Araç bilgisi ve enerji sorularıyla karma bir keşif.', pool: bank },
-  { id: 'truth', name: 'Doğru mu Yanlış mı?', desc: 'İddiaları değerlendir, doğru bilgiyi yakala.', pool: bank.filter((q) => q.kind === 'truth') },
-  { id: 'energy', name: 'Enerji Hesabı', desc: 'Güç, süre ve batarya yüzdeleriyle hızlı hesap.', pool: bank.filter((q) => q.kind === 'math') },
+const modes: { id: string; name: [string, string]; desc: [string, string]; pool: Question[] }[] = [
+  { id: 'journey', name: ['Elektrikli Yolculuk', 'Electric Journey'],
+    desc: ['Araç bilgisi ve enerji sorularıyla karma bir keşif.', 'Explore a mix of vehicle knowledge and energy questions.'], pool: bank },
+  { id: 'truth', name: ['Doğru mu Yanlış mı?', 'True or False?'],
+    desc: ['İddiaları değerlendir, doğru bilgiyi yakala.', 'Judge each statement and spot the facts.'], pool: bank.filter((q) => q.kind === 'truth') },
+  { id: 'energy', name: ['Enerji Hesabı', 'Energy Challenge'],
+    desc: ['Güç, süre ve batarya yüzdeleriyle hızlı hesap.', 'Quick calculations with power, time and battery percentages.'], pool: bank.filter((q) => q.kind === 'math') },
 ];
 const SEEN_KEY = 'varsevon-game-seen-v2';
 const ROUND = 10;
@@ -19,6 +23,7 @@ type Phase = 'menu' | 'play' | 'done';
 
 export default function GameScreen() {
   const { p } = useTheme();
+  const { t, li } = useLang();
   const [phase, setPhase] = useState<Phase>('menu');
   const [timed, setTimed] = useState(false);
   const [mode, setMode] = useState(modes[0]);
@@ -79,22 +84,22 @@ export default function GameScreen() {
   if (phase === 'menu')
     return (
       <Screen>
-        <Eyebrow>3 OYUN · 360 SORU</Eyebrow>
-        <H1>Aracını tanı. Yolculuğa hazır ol.</H1>
-        <Body muted>Süresiz öğren, açıklamaları incele; istersen hızlı oyuna geç. Puanlar öğrenme puanıdır; batarya ya da menzil ölçümü değildir.</Body>
+        <Eyebrow>{t('3 OYUN · 360 SORU', '3 GAMES · 360 QUESTIONS')}</Eyebrow>
+        <H1>{t('Aracını tanı. Yolculuğa hazır ol.', 'Know your EV. Get ready for the road.')}</H1>
+        <Body muted>{t('Süresiz öğren, açıklamaları incele; istersen hızlı oyuna geç. Puanlar öğrenme puanıdır; batarya ya da menzil ölçümü değildir.', 'Learn without a time limit and review the explanations, or switch to speed mode. Points are learning points, not a battery or range measurement.')}</Body>
         <Card style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ color: p.text, flex: 1, fontSize: 15 }}>Hızlı oyun: soru başına {SECONDS} saniye (isteğe bağlı)</Text>
-          <Switch value={timed} onValueChange={setTimed} trackColor={{ true: p.accent }} accessibilityLabel="Hızlı oyun" />
+          <Text style={{ color: p.text, flex: 1, fontSize: 15 }}>{t(`Hızlı oyun: soru başına ${SECONDS} saniye (isteğe bağlı)`, `Speed mode: ${SECONDS} seconds per question (optional)`)}</Text>
+          <Switch value={timed} onValueChange={setTimed} trackColor={{ true: p.accent }} accessibilityLabel={t('Hızlı oyun', 'Speed mode')} />
         </Card>
         {modes.map((m) => (
           <Card key={m.id}>
-            <H2>{m.name}</H2>
-            <Body muted>{m.desc}</Body>
-            <Body muted style={{ fontSize: 13 }}>{m.pool.length} soru · tur başına {ROUND}</Body>
-            <Button title="Oyuna başla" onPress={() => start(m)} />
+            <H2>{m.name[li]}</H2>
+            <Body muted>{m.desc[li]}</Body>
+            <Body muted style={{ fontSize: 13 }}>{t(`${m.pool.length} soru · tur başına ${ROUND}`, `${m.pool.length} questions · ${ROUND} per round`)}</Body>
+            <Button title={t('Oyuna başla', 'Start game')} onPress={() => start(m)} />
           </Card>
         ))}
-        <Body muted style={{ fontSize: 13 }}>Kaynaklar: AFDC ve NHTSA bilgilerine dayanan özgün senaryolar. Arıza teşhisi veya onarım talimatı içermez.</Body>
+        <Body muted style={{ fontSize: 13 }}>{t('Kaynaklar: AFDC ve NHTSA bilgilerine dayanan özgün senaryolar. Arıza teşhisi veya onarım talimatı içermez.', 'Sources: original scenarios based on AFDC and NHTSA information. No fault diagnosis or repair instructions.')}</Body>
       </Screen>
     );
 
@@ -102,35 +107,35 @@ export default function GameScreen() {
     const rate = Math.round((score.correct / round.length) * 100);
     return (
       <Screen>
-        <Eyebrow>{mode.name}</Eyebrow>
-        <H1>Tur tamamlandı.</H1>
+        <Eyebrow>{mode.name[li]}</Eyebrow>
+        <H1>{t('Tur tamamlandı.', 'Round complete.')}</H1>
         <Card>
-          <Text style={{ color: p.text, fontSize: 40, fontWeight: '900' }}>{score.points} puan</Text>
-          <Body>{score.correct} / {round.length} doğru · %{rate}</Body>
-          <Body muted>En uzun seri: {score.best}</Body>
+          <Text style={{ color: p.text, fontSize: 40, fontWeight: '900' }}>{score.points} {t('puan', 'points')}</Text>
+          <Body>{t(`${score.correct} / ${round.length} doğru · %${rate}`, `${score.correct} / ${round.length} correct · ${rate}%`)}</Body>
+          <Body muted>{t('En uzun seri', 'Best streak')}: {score.best}</Body>
         </Card>
-        <Button title="Yeni tur" onPress={() => start(mode)} />
-        <Button title="Oyunlara dön" variant="secondary" onPress={() => setPhase('menu')} />
+        <Button title={t('Yeni tur', 'New round')} onPress={() => start(mode)} />
+        <Button title={t('Oyunlara dön', 'Back to games')} variant="secondary" onPress={() => setPhase('menu')} />
       </Screen>
     );
   }
 
   const q = round[step];
-  const lang = 0; // 0 = Türkçe, 1 = English (çoklu dil sonraki sürümde)
+  const lang = li;
   return (
     <Screen>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Eyebrow>{mode.name} · {step + 1}/{round.length}</Eyebrow>
+        <Eyebrow>{mode.name[li]} · {step + 1}/{round.length}</Eyebrow>
         <Pressable onPress={() => { stopTimer(); setPhase('menu'); }} accessibilityRole="button" hitSlop={10}>
-          <Text style={{ color: p.muted, fontWeight: '700' }}>Oyunlara dön</Text>
+          <Text style={{ color: p.muted, fontWeight: '700' }}>{t('Oyunlara dön', 'Back to games')}</Text>
         </Pressable>
       </View>
       <View style={{ height: 6, borderRadius: 3, backgroundColor: p.border }}>
         <View style={{ height: 6, borderRadius: 3, backgroundColor: p.accent, width: `${((step + (picked !== null ? 1 : 0)) / round.length) * 100}%` }} />
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Body muted>Puan: {score.points} · Seri: {score.streak}</Body>
-        {timed && picked === null ? <Text style={{ color: left <= 2 ? p.danger : p.text, fontWeight: '800' }}>⏱ {left} sn</Text> : null}
+        <Body muted>{t('Puan', 'Points')}: {score.points} · {t('Seri', 'Streak')}: {score.streak}</Body>
+        {timed && picked === null ? <Text style={{ color: left <= 2 ? p.danger : p.text, fontWeight: '800' }}>⏱ {left} {t('sn', 's')}</Text> : null}
       </View>
       <Card>
         <Body muted style={{ fontSize: 13 }}>{q.topic[lang]}</Body>
@@ -157,10 +162,10 @@ export default function GameScreen() {
       {picked !== null ? (
         <Card>
           <Text style={{ color: picked === q.correct ? p.success : p.danger, fontWeight: '800', fontSize: 16 }}>
-            {picked === q.correct ? 'Doğru! +10 puan' : picked === -1 ? 'Süre doldu.' : 'Bu sefer olmadı.'}
+            {picked === q.correct ? t('Doğru! +10 puan', 'Correct! +10 points') : picked === -1 ? t('Süre doldu.', 'Time’s up.') : t('Bu sefer olmadı.', 'Not this time.')}
           </Text>
           <Body>{q.explain[lang]}</Body>
-          <Button title={step + 1 >= round.length ? 'Sonucu gör' : 'Sonraki soru'} onPress={next} />
+          <Button title={step + 1 >= round.length ? t('Sonucu gör', 'See results') : t('Sonraki soru', 'Next question')} onPress={next} />
         </Card>
       ) : null}
     </Screen>
