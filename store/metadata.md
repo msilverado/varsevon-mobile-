@@ -165,7 +165,8 @@ Articles are loaded from our own website varsevon.com. The "Demand survey" (More
 
 | Klasör | Boyut | App Store Connect'te |
 |---|---|---|
-| `iphone-6.9/tr`, `iphone-6.9/en` | 1320 × 2868 | **iPhone 6.9" Display** |
+| `iphone-6.3/tr`, `iphone-6.3/en` | 1206 × 2622 | **iPhone with Dynamic Island (medium display)** — 6.1"/6.3" |
+| `iphone-6.9/tr`, `iphone-6.9/en` | 1320 × 2868 | **iPhone 6.9" Display** | (büyük ekran alanı istenirse) |
 | `ipad-13/tr`, `ipad-13/en` | 2064 × 2752 | **iPad 13" Display** |
 
 Her klasörde 5 görsel var; `1-home` → `5-lab` sırasıyla yükleyin. Türkçe görselleri Türkçe dil sayfasına, İngilizceleri English sayfasına sürükleyin.
