@@ -170,3 +170,14 @@ Articles are loaded from our own website varsevon.com. The "Demand survey" (More
 | `ipad-13/tr`, `ipad-13/en` | 2064 × 2752 | **iPad 13" Display** |
 
 Her klasörde 5 görsel var; `1-home` → `5-lab` sırasıyla yükleyin. Türkçe görselleri Türkçe dil sayfasına, İngilizceleri English sayfasına sürükleyin.
+
+## App Preview videoları
+
+`store/app-previews/` klasöründe, 886 × 1920, H.264, 30 fps, sessiz stereo ses izi:
+
+| Dosya | Süre | İçerik |
+|---|---|---|
+| `tr/1-hesapla.mp4` · `en/1-calculate.mp4` | ~23 sn | İlk EV hesaplayıcı, menzil, sistem diyagramı |
+| `tr/2-oyun-lab.mp4` · `en/2-game-lab.mp4` | ~25 sn | Bilgi oyunu ve öğrenme laboratuvarı |
+
+**iPhone with Dynamic Island (medium display)** alanındaki "App Previews" kısmına sürükleyin (en fazla 3). Türkçe videolar Türkçe sayfaya, İngilizceler English sayfasına.
