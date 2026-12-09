@@ -13,7 +13,7 @@ import GameScreen from './src/screens/GameScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import LabScreen from './src/screens/LabScreen';
 import MoreScreen from './src/screens/MoreScreen';
-import { SurveyScreen } from './src/screens/WebScreen';
+import SurveyScreen from './src/screens/SurveyScreen';
 import { LanguageProvider, useLang } from './src/i18n';
 import { ThemeProvider, useTheme } from './src/theme';
 

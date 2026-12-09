@@ -50,7 +50,3 @@ export function SiteWebView({ path }: { path: string }) {
     />
   );
 }
-
-export function SurveyScreen() {
-  return <SiteWebView path="/on-kayit/" />;
-}

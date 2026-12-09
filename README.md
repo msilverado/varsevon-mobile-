@@ -10,7 +10,7 @@
 | **Yazılar** | 64 yazının listesi, kategori filtresi (5 kategori), arama, çekerek yenileme, yazı okuyucu (kaynaklar dahil), paylaş | `/dokumanlar/` canlı okunur |
 | **İlk aracım** | Aylık/yıllık enerji maliyeti hesabı (EV / hibrit / dizel / benzin), menzil hesabı, etkileşimli sistem şeması, enerji akışı, evde şarj rehberi, kalıcı kontrol listesi | `first-car.js` mantığı birebir |
 | **Oyun** | 3 oyun (Elektrikli Yolculuk, Doğru mu Yanlış mı, Enerji Hesabı), 360 soru, 10 soruluk turlar, isteğe bağlı 5 sn hızlı oyun, puan/seri, görülen soruları hatırlama | `ev-questions.js`, `ev-game-core.js` |
-| **Daha fazla** | Öğrenme laboratuvarı (12 V seri devre, rol seçimi, keşif, gizli arıza senaryosu, aktarım sorusu, rapor paylaşımı), Talep anketi, Görünüm (Açık / Koyu / Gece Mavisi), Hakkında, Gizlilik, İletişim | `lab-core.js`, `/on-kayit/` |
+| **Daha fazla** | Öğrenme laboratuvarı (12 V seri devre, rol seçimi, keşif, gizli arıza senaryosu, aktarım sorusu, rapor paylaşımı), Talep anketi (yerel form, toplanan veriler kartıyla), Görünüm (Açık / Koyu / Gece Mavisi), Hakkında, Gizlilik, İletişim | `lab-core.js`, `/api/pre-registration` |
 
 Tüm veriler cihazda tutulur (AsyncStorage); uygulama analiz/reklam takibi yapmaz.
 
@@ -19,7 +19,7 @@ Tüm veriler cihazda tutulur (AsyncStorage); uygulama analiz/reklam takibi yapma
 - İlk açılışta cihaz dili Türkçe ise Türkçe, değilse İngilizce seçilir. **Daha fazla → Dil / Language** bölümünden değiştirilir ve seçim hatırlanır.
 - Metinler kullanıldıkları yerde `t('Türkçe', 'English')` biçiminde durur (`src/i18n.tsx`). Sitedeki `t(tr, en)` kalıbıyla aynıdır.
 - İngilizce yazılar sitenin `/en/dokumanlar/` sayfasından gelir. Bunların çoğu Türkçe yazının **özetidir**; özetteki "Türkçe tam metni oku" bağlantısı Türkçe yazıyı uygulama içinde açar.
-- Oyun soruları zaten iki dillidir; talep anketi İngilizcede `/en/on-kayit/` sayfasını açar.
+- Oyun soruları zaten iki dillidir; talep anketi uygulamanın kendi ekranıdır ve iki dillidir; yanıtlar sitedeki formla aynı API'ye (`/api/pre-registration`) aynı değerlerle gönderilir. Gönderim başarısız olursa "Web formunu aç" ile `/on-kayit/` sayfasına geçilir.
 
 ## Çalıştırma
 
@@ -66,6 +66,5 @@ src/screens/*           Ekranlar
 
 - Sitede JSON uç noktası (`/api/articles`) → HTML ayrıştırma yerine kararlı API
 - Yeni yazı bildirimleri (Pzt/Çar/Cum/Pzr yayın takvimi) — `expo-notifications`
-- Talep anketinin yerel (native) form olarak yazılması
 - Çevrimdışı okuma için yazı önbelleği, yer imleri
 - Laboratuvarda SVG devre çizimi ve ek senaryolar
