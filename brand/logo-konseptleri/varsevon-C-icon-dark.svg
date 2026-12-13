@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Varsevon"><path d="M48 58 L104 178" stroke="#F3F7FA" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path d="M104 178 L156 66" stroke="#87C840" stroke-width="26" stroke-linecap="round" fill="none"/>
+<g transform="translate(160 58) rotate(25.7)">
+  <rect x="-21" y="-30" width="42" height="34" rx="8" fill="#87C840"/>
+  <path d="M-9 -30 V-48 M9 -30 V-48" stroke="#B6945A" stroke-width="7" stroke-linecap="round"/>
+</g></svg>
