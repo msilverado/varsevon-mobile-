@@ -46,6 +46,12 @@
         }
       ],
       "expo-localization"
-    ]
+    ],
+    "owner": "mehmet.un",
+    "extra": {
+      "eas": {
+        "projectId": "587c4a21-d482-4f72-a47a-d6ece2507aed"
+      }
+    }
   }
 }
