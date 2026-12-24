@@ -2,7 +2,7 @@
 
 Ajan her çalışmada en üstteki `[ ]` maddeyi yapar, `[x]` yapar ve çıktı dosyasını yazar. Bir madde tek çalışmaya sığmazsa böler.
 
-- [ ] 1. Anket verisini ve sitedeki talepleri temel alarak A/B/C ürünlerini karşılaştır; önerilen ilk ürünü ve gerekçesini `kararlar.md`'ye yaz. (Anket yanıtlarına erişim yoksa, Mehmet Ün'den yönetim panelinden özet istemek için bir soru listesi hazırla.)
+- [x] 1. Anket verisini ve sitedeki talepleri temel alarak A/B/C ürünlerini karşılaştır; önerilen ilk ürünü ve gerekçesini `kararlar.md`'ye yaz. (Anket yanıtlarına erişim yoksa, Mehmet Ün'den yönetim panelinden özet istemek için bir soru listesi hazırla.)
 - [ ] 2. Türkiye'de dijital ürün/abonelik satışı için yasal kontrol listesi: şahıs şirketi, vergi, e-fatura/e-arşiv, KVKK, mesafeli satış sözleşmesi, cayma hakkı, kullanım koşulları. Çıktı: `yasal-kontrol-listesi.md` (kaynak bağlantılarıyla, kısa).
 - [ ] 3. Varsevon Pro için ücretsiz/ücretli özellik ayrımı ve 3 fiyat seçeneği (rakip/benzer uygulama fiyatlarıyla). Çıktı: `pro-urun-tanimi.md`.
 - [ ] 4. Apple ve Google uygulama içi abonelik kurulum rehberi (App Store Connect / Play Console adımları, Küçük İşletme Programı komisyonu, gerekli sözleşmeler ve banka/vergi bilgileri). Çıktı: `odeme-kurulumu.md`.
